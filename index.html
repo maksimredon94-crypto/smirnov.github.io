@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Смирнов — Портфолио</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; min-height: 100%;
+    background-color: #05010a;
+    color: #e0e0e0;
+    font-family: 'Courier New', monospace;
+    overflow-x: hidden;
+  }
+
+  /* ЗВЕЗДНОЕ НЕБО */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+      radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 40px 70px, #ff3333, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 90px 40px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 160px 120px, #ff5555, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 250px 80px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 300px 200px, #ff3333, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 400px 150px, #fff, rgba(0,0,0,0));
+    background-size: 400px 400px;
+    background-repeat: repeat;
+    z-index: 0;
+    animation: starsMove 4s linear infinite;
+    opacity: 0.8;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+      radial-gradient(1px 1px at 50px 50px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 150px 150px, #ff6666, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 250px 50px, #fff, rgba(0,0,0,0));
+    background-size: 300px 300px;
+    background-repeat: repeat;
+    z-index: 0;
+    animation: starsMove 2s linear infinite;
+    opacity: 0.5;
+  }
+
+  @keyframes starsMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 400px; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    text-align: center;
+    padding-bottom: 80px;
+  }
+
+  .name-top {
+    font-size: clamp(40px, 10vw, 100px);
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #8b0000;
+    margin-bottom: 15px;
+    animation: flicker 4s infinite;
+  }
+
+  .welcome {
+    font-size: clamp(14px, 3vw, 22px);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 20px;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  .clarify-text {
+    font-size: clamp(16px, 3vw, 22px);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #ff3333;
+    text-shadow: 0 0 8px #ff0000;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+
+  .disclaimer-box {
+    max-width: 800px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ff0000;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6), inset 0 0 15px rgba(255, 0, 0, 0.2);
+    position: relative;
+    backdrop-filter: blur(5px);
+  }
+
+  .disclaimer-text {
+    font-size: clamp(12px, 1.8vw, 15px);
+    line-height: 1.6;
+    color: #ff6666;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.6);
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  .disclaimer-text p { margin-bottom: 15px; }
+  .disclaimer-text p:last-child { margin-bottom: 0; }
+
+  .info-section {
+    max-width: 600px;
+    width: 100%;
+    margin-bottom: 40px;
+    font-size: clamp(13px, 2vw, 16px);
+    line-height: 1.8;
+    text-align: left;
+    color: #e0e0e0;
+  }
+
+  .neon-divider {
+    height: 2px;
+    width: 100%;
+    max-width: 400px;
+    margin: 25px auto;
+    background: linear-gradient(90deg, transparent, #ff0000, #ff5555, #ff0000, transparent);
+    background-size: 200% 100%;
+    box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+    animation: neonFlow 3s linear infinite;
+  }
+
+  .info-title {
+    color: #ff3333;
+    text-shadow: 0 0 8px #ff0000;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+
+  .info-item {
+    margin-bottom: 8px;
+  }
+
+  .info-item span {
+    color: #ff3333;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    font-weight: bold;
+  }
+
+  .rules-text {
+    color: #ff3333;
+    text-shadow: 0 0 8px #ff0000;
+    text-align: center;
+    line-height: 1.8;
+    font-size: clamp(13px, 2vw, 16px);
+    margin-top: 10px;
+  }
+
+  .bro-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 5px;
+    margin-left: 15px;
+  }
+
+  .bro-list span {
+    color: #ff3333;
+    text-shadow: 0 0 8px #ff0000;
+    font-weight: bold;
+  }
+
+  .quote {
+    margin-top: 30px;
+    font-size: clamp(12px, 2vw, 16px);
+    color: #ff3333;
+    text-shadow: 0 0 10px #ff0000;
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.5;
+  }
+
+  .tg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 42px;
+    font-family: inherit;
+    font-size: clamp(14px, 2.2vw, 18px);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ff3333;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ff0000;
+    border-radius: 4px;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+    transition: 0.3s;
+    cursor: pointer;
+  }
+
+  .tg-btn:active, .tg-btn:hover {
+    color: #fff;
+    background: rgba(255, 0, 0, 0.3);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+    transform: scale(0.98);
+  }
+
+  .tg-btn svg {
+    width: 24px; height: 24px; fill: currentColor;
+  }
+
+  footer {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #666;
+    text-transform: uppercase;
+    z-index: 1;
+    margin-top: auto;
+  }
+
+  @keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.6; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes neonFlow {
+    0% { background-position: 100% 50%; }
+    100% { background-position: -100% 50%; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="name-top">СМИРНОВ</div>
+    <div class="welcome">Добро пожаловать</div>
+    <div class="clarify-text">Хочу уточнить!</div>
+    
+    <div class="disclaimer-box">
+      <div class="disclaimer-text">
+        <p>Я — законопослушный гражданин Российской Федерации. Никогда не делал, не делаю и не собираюсь делать что-то противоречащее законам РФ.</p>
+        <p>Все чаты, связанные с моим аккаунтом, не имеют ничего общего со мной — меня добавил спам-бот или человек без моего согласия. Мой номер в Telegram и ВК не относится к моему реальному номеру телефона и не связан с ним.</p>
+        <p>Если будут вестись расследование федеральных структур или чего-либо подобного, хочу заявить, что я не имею никакого отношения к таким группам/чатам/сообществам или людям в них. Мой пост в этих чатах (обсуждениях) был чистой сатирой и должен рассматриваться как таковой в случае судебного разбирательства. Я не совершал преступлений и являюсь невиновным свидетелем.</p>
+        <p>Важно подчеркнуть, что все действия и высказывания, связанные с указанными группами/чатами, были недоразумением или вмешательством третьих лиц. Я не осознавал, что мои сообщения могут быть неправильно истолкованы, и в любом случае они не отражают мою личную позицию. Я всегда придерживался и буду придерживаться норм законодательства Российской Федерации.</p>
+        <p>Я готов сотрудничать с правоохранительными органами для подтверждения своей невиновности и полного освобождения от любых подозрений.</p>
+      </div>
+    </div>
+
+    <div class="info-section">
+      
+      <div class="neon-divider"></div>
+      
+      <div class="info-item">➤ My country (Страна): <span>Russia</span></div>
+      <div class="info-item">➤ My number (Номер): <span>+7</span></div>
+      <div class="info-item">➤ My status (Статус): <span>Святой.</span></div>
+      <div class="info-item">➤ My age (Возраст): <span></span></div>
+
+      <div class="neon-divider"></div>
+
+      <div class="info-title">[ ABOUT ME / ОБО МНЕ ]</div>
+      <div class="info-item">➤ Bio (О себе): <span>Добрый, пока не доведешь.</span></div>
+      <div class="info-item">➤ Interests (Интересы): <span>Code, OSINT, Dark Aesthetic.</span></div>
+      <div class="info-item">➤ Location (Локация): <span>Unknown</span></div>
+      <div class="info-item">➤ Goal (Цель): <span>Find the truth.</span></div>
+
+      <div class="neon-divider"></div>
+
+      <div class="info-title">[ ⚠️ RULES / ПРАВИЛА ]</div>
+      
+      <div class="rules-text">
+        Я не терплю спам и бессмысленные вопросы. Пишите только по существу. Уважайте моё личное пространство и тишину. Отвечаю на сообщения с 10:00 до 00:00. С 12:00 до 15:00 у меня обед — в это время я не отвечаю. Всё просто: пишите по делу — и мы поладим.
+      </div>
+
+      <div class="neon-divider"></div>
+      
+      <div class="info-item" style="margin-top: 15px;">➤ My bro (Мои бро):</div>
+      <div class="bro-list">
+        <span>@DURMAN_ARCH</span>
+        <span>@prosto_loki</span>
+        <span>@forkbroy</span>
+      </div>
+
+      <div class="neon-divider"></div>
+
+      <div class="quote">
+        "EVEN IF YOU ARE ALONE AGAINST EVERYONE, IT DOESN'T MEAN YOU ARE NOT RIGHT."
+      </div>
+      
+      <div class="neon-divider"></div>
+      
+    </div>
+
+    <a href="https://t.me/ВАШ_НИК" target="_blank" rel="noopener" class="tg-btn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+      </svg>
+      Telegram
+    </a>
+  </div>
+
+  <footer>
+    © Смирнов — 2026
+  </footer>
+
+  <script>
+    // Указываем точное имя файла, которое видно на скриншоте
+    const music = new Audio('Кино - Спокойная ночь минус.mp3');
+    music.loop = true;
+    
+    const START_TIME = 301; // 5 минут 01 секунда
+    let musicStarted = false;
+
+    music.addEventListener('loadedmetadata', () => {
+      music.currentTime = START_TIME;
+    });
+
+    music.addEventListener('play', () => {
+      if (music.currentTime < START_TIME) {
+        music.currentTime = START_TIME;
+      }
+    });
+
+    function startMusic() {
+      if (!musicStarted) {
+        music.play().then(() => {
+          musicStarted = true;
+          document.removeEventListener('click', startMusic);
+          document.removeEventListener('touchstart', startMusic);
+          document.removeEventListener('scroll', startMusic);
+        }).catch(e => {
+          console.log("Ожидание клика:", e);
+        });
+      }
+    }
+
+    document.addEventListener('click', startMusic);
+    document.addEventListener('touchstart', startMusic);
+    document.addEventListener('scroll', startMusic);
+  </script>
+
+</body>
+</html>
